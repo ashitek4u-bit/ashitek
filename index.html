@@ -316,8 +316,8 @@
       margin-bottom: 10px;
     }
     .list-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 14px; }
-    .muted { color: var(--muted); font-size: 13px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+    .muted { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
     .progress-bg {
       height: 6px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
@@ -407,7 +407,7 @@
     <section id="file" class="file-section">
       <div class="file-box glass">
         <div>
-          <div class="file-label">Uploaded Release File</div>
+          <div class="file-label">Latest Release File</div>
           <div class="file-row">
             <div class="file-frame">AshiHUD.normal.rar</div>
             <button type="button" class="review-trigger" id="btnReviews">
@@ -419,6 +419,13 @@
         <a class="file-dl" href="https://github.com/ashitek4u-bit/ashitek/releases/download/v1.0.0/AshiHUD.normal.rar" target="_blank" rel="noopener" onclick="trackDownload('AshiHUD.normal.rar', '22.03 MB')">
           Get File
         </a>
+      </div>
+    </section>
+
+    <section id="home-catalog" class="file-section" style="margin-top: 18px;">
+      <div class="glass" style="border-radius: 22px; padding: 22px 24px;">
+        <div class="file-label">All Releases</div>
+        <div id="homeCatalogList"></div>
       </div>
     </section>
 
@@ -489,18 +496,58 @@
       }
     ];
 
-    fetch("./catalog.json?t=" + Date.now())
-      .then(res => res.ok ? res.json() : Promise.reject())
-      .then(data => {
-        if (Array.isArray(data) && data.length) {
-          softwareCatalog = data;
-          renderFiles();
-          runSearch();
-        }
-      })
-      .catch(() => {});
+    const escapeAttr = (str) => String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
 
-    // 2. Floating Side Tech Icons (Keyboard, Mouse, GitHub, CPU, Terminal)
+    const syncHomeWithCatalog = (items) => {
+      if (!Array.isArray(items) || !items.length) return;
+      const latest = items[items.length - 1];
+
+      const badge = document.querySelector(".hero .badge");
+      if (badge && latest.version) {
+        badge.textContent = `${latest.version} • Windows x64`;
+      }
+
+      const heroDl = document.querySelector(".hero .btn-primary");
+      if (heroDl && latest.url) {
+        heroDl.href = latest.url;
+        heroDl.setAttribute("onclick", `trackDownload('${escapeAttr(latest.name)}', '${escapeAttr(latest.size)}')`);
+      }
+
+      const frame = document.querySelector(".file-frame");
+      if (frame && latest.name) frame.textContent = latest.name;
+
+      const meta = document.querySelector(".file-meta");
+      if (meta) {
+        meta.textContent = `${latest.size || ""} • Release ${latest.version || ""}`.trim();
+      }
+
+      const boxDl = document.querySelector(".file-dl");
+      if (boxDl && latest.url) {
+        boxDl.href = latest.url;
+        boxDl.setAttribute("onclick", `trackDownload('${escapeAttr(latest.name)}', '${escapeAttr(latest.size)}')`);
+      }
+
+      const homeList = document.getElementById("homeCatalogList");
+      if (homeList) {
+        homeList.innerHTML = items.map(f => `
+          <div class="list-item">
+            <div class="list-top">
+              <span class="mono">${escapeAttr(f.name)}</span>
+              <span class="muted">${escapeAttr(f.size)} • ${escapeAttr(f.version)}</span>
+            </div>
+            <div class="muted" style="margin:6px 0 10px;">${escapeAttr(f.desc)}</div>
+            <a class="file-dl" style="display:inline-block;padding:7px 14px;font-size:13px;" href="${escapeAttr(f.url)}" target="_blank" rel="noopener" onclick="trackDownload('${escapeAttr(f.name)}','${escapeAttr(f.size)}')">Download</a>
+          </div>
+        `).join("");
+      }
+    };
+
+    // 2. Floating Side Tech Icons
     const techIcons = [
       `<svg class="tech-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`,
       `<svg class="tech-ico alt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>`,
@@ -531,11 +578,11 @@
       container.innerHTML = softwareCatalog.map(f => `
         <div class="list-item">
           <div class="list-top">
-            <span class="mono">${f.name}</span>
-            <span class="muted">${f.size} • ${f.version}</span>
+            <span class="mono">${escapeAttr(f.name)}</span>
+            <span class="muted">${escapeAttr(f.size)} • ${escapeAttr(f.version)}</span>
           </div>
-          <div class="muted" style="margin:6px 0 10px;">${f.desc}</div>
-          <a class="file-dl" style="display:inline-block;padding:7px 14px;font-size:13px;" href="${f.url}" target="_blank" rel="noopener" onclick="trackDownload('${f.name}','${f.size}')">Download</a>
+          <div class="muted" style="margin:6px 0 10px;">${escapeAttr(f.desc)}</div>
+          <a class="file-dl" style="display:inline-block;padding:7px 14px;font-size:13px;" href="${escapeAttr(f.url)}" target="_blank" rel="noopener" onclick="trackDownload('${escapeAttr(f.name)}','${escapeAttr(f.size)}')">Download</a>
         </div>
       `).join("");
     };
@@ -573,10 +620,10 @@
       list.innerHTML = activeDownloads.map(d => `
         <div class="list-item">
           <div class="list-top">
-            <span class="mono">${d.name}</span>
-            <span class="muted">${d.size}</span>
+            <span class="mono">${escapeAttr(d.name)}</span>
+            <span class="muted">${escapeAttr(d.size)}</span>
           </div>
-          <div class="muted" style="margin-top:4px;">${d.status}</div>
+          <div class="muted" style="margin-top:4px;">${escapeAttr(d.status)}</div>
           <div class="progress-bg"><div class="progress-fill" style="width:${d.progress}%"></div></div>
         </div>
       `).join("");
@@ -605,8 +652,8 @@
       }
       searchResults.innerHTML = matches.map(f => `
         <div class="search-item">
-          <div><span class="mono">${f.name}</span> <span class="muted">(${f.size})</span></div>
-          <a class="file-dl" style="padding:5px 12px;font-size:12px;" href="${f.url}" target="_blank" rel="noopener" onclick="trackDownload('${f.name}','${f.size}')">Get</a>
+          <div><span class="mono">${escapeAttr(f.name)}</span> <span class="muted">(${escapeAttr(f.size)})</span></div>
+          <a class="file-dl" style="padding:5px 12px;font-size:12px;" href="${escapeAttr(f.url)}" target="_blank" rel="noopener" onclick="trackDownload('${escapeAttr(f.name)}','${escapeAttr(f.size)}')">Get</a>
         </div>
       `).join("");
     };
@@ -629,10 +676,10 @@
       box.innerHTML = revs.map(r => `
         <div class="list-item">
           <div class="list-top">
-            <strong style="font-size:14px;">${r.name}</strong>
+            <strong style="font-size:14px;">${escapeAttr(r.name)}</strong>
             <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
           </div>
-          <div class="muted" style="margin-top:6px;">${r.text}</div>
+          <div class="muted" style="margin-top:6px;">${escapeAttr(r.text)}</div>
         </div>
       `).join("");
     };
@@ -653,6 +700,23 @@
       renderReviews();
     });
     renderReviews();
+
+    // 8. Initial sync + fetch catalog.json
+    syncHomeWithCatalog(softwareCatalog);
+    renderFiles();
+    runSearch();
+
+    fetch("./catalog.json?t=" + Date.now())
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => {
+        if (Array.isArray(data) && data.length) {
+          softwareCatalog = data;
+          syncHomeWithCatalog(softwareCatalog);
+          renderFiles();
+          runSearch();
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
