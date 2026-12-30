@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashitek — by Ashen Chamathka</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            bg: '#0a0a0c',
+            surface: '#121216',
+            surfaceHover: '#18181f',
+            borderSubtle: '#22222a',
+            accentCyan: '#22d3ee',
+            accentEmerald: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle background grid pattern for a minimalist tech feel */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22222a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #333340;
+    }
+
+    /* Modal & Toast animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-bg text-zinc-100 font-sans antialiased selection:bg-accentCyan/20 selection:text-accentCyan min-h-screen flex flex-col">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_60%_40%_at_50%_-10%,rgba(34,211,238,0.12),transparent)] z-0"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 w-full border-b border-borderSubtle/80 bg-bg/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-surface border border-borderSubtle flex items-center justify-center group-hover:border-accentCyan/50 transition-colors">
+          <svg class="w-4 h-4 text-accentCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-semibold tracking-tight text-white text-base">Ashitek</span>
+          <span class="text-[10px] font-mono text-zinc-500 mt-0.5">v1.0.0</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="#software" class="px-3 py-1.5 text-sm text-zinc-400 hover:text-white rounded-lg hover:bg-surface transition-colors">Software</a>
+        <a href="#about" class="px-3 py-1.5 text-sm text-zinc-400 hover:text-white rounded-lg hover:bg-surface transition-colors hidden sm:inline-block">About</a>
+        <button onclick="openHostModal()" class="px-3 py-1.5 text-sm text-accentEmerald hover:text-emerald-300 rounded-lg hover:bg-emerald-500/10 transition-colors hidden md:inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Hosting Guide
+        </button>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ml-1 px-3 py-1.5 text-sm font-medium text-zinc-200 bg-surface border border-borderSubtle hover:border-zinc-600 rounded-lg flex items-center gap-2 transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 relative z-10">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-borderSubtle/60 bg-grid">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderSubtle text-xs font-mono text-zinc-400 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-accentEmerald animate-pulse"></span>
+          Independent Software Repository
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="text-5xl sm:text-7xl font-bold tracking-tight text-white">
+          Ashitek
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="mt-3 text-lg sm:text-xl font-mono text-accentCyan tracking-wide">
+          by Ashen Chamathka
+        </p>
+
+        <!-- Tagline -->
+        <p class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          Practical PC utilities, lightweight security tools, and system diagnostics built for everyday use. Clean, fast, and free to download.
+        </p>
+
+        <!-- Hero Actions -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#software" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-bg font-medium text-sm hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2">
+            Browse Software
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <button onclick="openHostModal()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-surface border border-borderSubtle text-zinc-300 font-medium text-sm hover:border-zinc-500 hover:text-white transition-colors flex items-center justify-center gap-2">
+            How to Host on GitHub
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Software Showcase Section -->
+    <section id="software" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <!-- Section Header + Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Releases</h2>
+          <p class="mt-1 text-sm text-zinc-400">Select a tool below to view documentation or download directly.</p>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- Search Input -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search tools..." 
+              oninput="renderSoftware()"
+              class="w-full sm:w-56 pl-9 pr-3 py-2 text-sm bg-surface border border-borderSubtle rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-accentCyan/60 transition-colors"
+            />
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="inline-flex p-1 bg-surface border border-borderSubtle rounded-xl" role="tablist">
+            <button onclick="setCategory('All')" data-category="All" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors bg-zinc-800 text-white">All</button>
+            <button onclick="setCategory('Security')" data-category="Security" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors text-zinc-400 hover:text-zinc-200">Security</button>
+            <button onclick="setCategory('System Utilities')" data-category="System Utilities" class="filter-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors text-zinc-400 hover:text-zinc-200">System Utilities</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Software Cards Grid -->
+      <div id="softwareGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="border-t border-borderSubtle/60 bg-surface/40">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-surface border border-borderSubtle mb-5">
+          <svg class="w-5 h-5 text-accentCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-white">Built for simplicity & control</h3>
+        <p class="mt-3 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          Every utility on <span class="text-zinc-200 font-medium">Ashitek</span> is designed by Ashen Chamathka to solve real-world PC maintenance and security tasks without bloatware, hidden installers, or unnecessary background processes.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderSubtle bg-bg py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+      <p>© 2026 Ashitek — Built by Ashen Chamathka</p>
+      <div class="flex items-center gap-5">
+        <button onclick="openHostModal()" class="hover:text-accentEmerald transition-colors">GitHub Pages Guide</button>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">GitHub</a>
+        <a href="mailto:contact@example.com" class="hover:text-zinc-200 transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Software Details Modal -->
+  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="handleBackdropClick(event, 'detailsModal')">
+    <div class="w-full max-w-lg rounded-2xl bg-surface border border-borderSubtle shadow-2xl animate-modal overflow-hidden">
+      <div class="flex items-start justify-between p-6 border-b border-borderSubtle">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="modalCategory" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-accentCyan/10 text-accentCyan border border-accentCyan/20">Category</span>
+            <span id="modalVersion" class="text-[11px] font-mono text-zinc-400">v1.0</span>
+          </div>
+          <h3 id="modalTitle" class="text-xl font-semibold text-white">Software Title</h3>
+          <p id="modalFile" class="text-xs font-mono text-zinc-500 mt-1">filename.exe</p>
+        </div>
+        <button onclick="closeModal('detailsModal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <p id="modalDescription" class="text-sm text-zinc-300 leading-relaxed"></p>
+
+        <!-- Meta Grid -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-bg border border-borderSubtle">
+            <span class="block text-[11px] text-zinc-500 mb-0.5">File Size</span>
+            <span id="modalSize" class="text-xs font-mono text-zinc-200">—</span>
+          </div>
+          <div class="p-3 rounded-xl bg-bg border border-borderSubtle">
+            <span class="block text-[11px] text-zinc-500 mb-0.5">OS Support</span>
+            <span id="modalOS" class="text-xs font-mono text-zinc-200">Windows</span>
+          </div>
+          <div class="p-3 rounded-xl bg-bg border border-borderSubtle">
+            <span class="block text-[11px] text-zinc-500 mb-0.5">Type</span>
+            <span id="modalType" class="text-xs font-mono text-zinc-200">—</span>
+          </div>
+        </div>
+
+        <!-- How to Use Note -->
+        <div class="p-4 rounded-xl bg-bg border border-borderSubtle">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-accentEmerald mb-2">How to Use</h4>
+          <p id="modalHowTo" class="text-xs sm:text-sm text-zinc-400 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-borderSubtle bg-bg/50 flex items-center justify-end gap-3">
+        <button onclick="closeModal('detailsModal')" class="px-4 py-2 text-sm text-zinc-400 hover:text-white transition-colors">Close</button>
+        <button id="modalDownloadBtn" class="px-5 py-2 rounded-xl bg-accentCyan text-bg font-medium text-sm hover:bg-cyan-300 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Host on GitHub Pages Modal -->
+  <div id="hostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="handleBackdropClick(event, 'hostModal')">
+    <div class="w-full max-w-xl rounded-2xl bg-surface border border-borderSubtle shadow-2xl animate-modal overflow-hidden">
+      <div class="flex items-center justify-between p-6 border-b border-borderSubtle">
+        <div>
+          <h3 class="text-lg font-semibold text-white">How to Host Ashitek on GitHub Pages</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">100% free hosting + direct software download links</p>
+        </div>
+        <button onclick="closeModal('hostModal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm text-zinc-300">
+        <div class="flex gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-accentCyan/15 text-accentCyan font-mono text-xs flex items-center justify-center">1</span>
+          <div>
+            <p class="font-medium text-white">Create a GitHub Repository</p>
+            <p class="text-zinc-400 text-xs mt-1">Sign in to GitHub, create a new <strong>Public</strong> repository named <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">ashitek</code>, and upload this file as <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">index.html</code>.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-accentCyan/15 text-accentCyan font-mono text-xs flex items-center justify-center">2</span>
+          <div>
+            <p class="font-medium text-white">Upload Software to GitHub Releases</p>
+            <p class="text-zinc-400 text-xs mt-1">Go to the <strong>Releases</strong> tab on the right side of your repo → <em>Create a new release</em> → attach your <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">.exe</code>, <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">.py</code>, or <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">.bat</code> files and publish.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-accentCyan/15 text-accentCyan font-mono text-xs flex items-center justify-center">3</span>
+          <div>
+            <p class="font-medium text-white">Paste the Direct Download Links</p>
+            <p class="text-zinc-400 text-xs mt-1">Right-click each published file under Releases, copy its link address, and replace the <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">downloadUrl</code> value inside the <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">softwareList</code> array in this HTML file.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-accentEmerald/15 text-accentEmerald font-mono text-xs flex items-center justify-center">4</span>
+          <div>
+            <p class="font-medium text-white">Enable GitHub Pages</p>
+            <p class="text-zinc-400 text-xs mt-1">Open repository <strong>Settings → Pages</strong>, set Source to <em>Deploy from a branch</em>, choose <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">main</code> / <code class="font-mono text-zinc-200 bg-bg px-1.5 py-0.5 rounded">/ (root)</code>, and click <strong>Save</strong>. Your live site URL will appear in ~1 minute.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-borderSubtle bg-bg/50 flex justify-end">
+        <button onclick="closeModal('hostModal')" class="px-5 py-2 rounded-xl bg-white text-bg font-medium text-sm hover:bg-zinc-200 transition-colors">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm w-[calc(100%-3rem)] sm:w-auto p-4 rounded-xl bg-surface border border-accentCyan/40 shadow-2xl animate-modal">
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-lg bg-accentCyan/15 text-accentCyan flex items-center justify-center flex-shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <p id="toastTitle" class="text-sm font-medium text-white">Download Ready</p>
+        <p id="toastMessage" class="text-xs text-zinc-400 mt-1 leading-relaxed">Replace the placeholder downloadUrl with your real GitHub Releases direct link when hosting.</p>
+      </div>
+      <button onclick="hideToast()" class="text-zinc-500 hover:text-white transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Software Catalog Data
+    // TIP: Replace `downloadUrl: '#'` with your real GitHub Releases direct link!
+    const softwareList = [
+      {
+        id: 'mini-scanner',
+        title: 'Mini File & Virus Scanner',
+        filename: 'scanner_gui.py / .exe',
+        version: 'v1.0',
+        category: 'Security',
+        tag: 'Python / GUI Utility',
+        description: 'A lightweight desktop file and virus scanner featuring directory browsing, hash checking, and quarantine functionality.',
+        size: '~12 MB (.exe) / 15 KB (.py)',
+        os: 'Windows 10 / 11',
+        type: 'Portable GUI',
+        howTo: 'Download and run scanner_gui.exe (or execute "python scanner_gui.py" if running from source). Click Browse to select a folder, start the scan, and inspect any flagged files or move them safely to quarantine.',
+        downloadUrl: '#', // Paste GitHub Release URL here
+      },
+      {
+        id: 'pc-check',
+        title: 'PC Check & Maintenance Tool',
+        filename: 'pc_check.bat',
+        version: 'v1.0',
+        category: 'System Utilities',
+        tag: 'Windows Batch Script',
+        description: 'Generates instant hardware and network diagnostic snapshots and cleans temporary system files to keep your PC running smoothly.',
+        size: '~8 KB',
+        os: 'Windows 10 / 11',
+        type: 'CLI Script',
+        howTo: 'Right-click pc_check.bat and select "Run as administrator" for full system cleanup permissions. Follow the on-screen menu to save a diagnostic report or clear temporary caches.',
+        downloadUrl: '#', // Paste GitHub Release URL here
+      }
+    ];
+
+    let currentCategory = 'All';
+    let toastTimer = null;
+
+    // Set active category filter
+    function setCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.category === category) {
+          btn.classList.add('bg-zinc-800', 'text-white');
+          btn.classList.remove('text-zinc-400', 'hover:text-zinc-200');
+        } else {
+          btn.classList.remove('bg-zinc-800', 'text-white');
+          btn.classList.add('text-zinc-400', 'hover:text-zinc-200');
+        }
+      });
+      renderSoftware();
+    }
+
+    // Render software cards based on search & category
+    function renderSoftware() {
+      const grid = document.getElementById('softwareGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = softwareList.filter(item => {
+        const matchesCategory = currentCategory === 'All' || item.category === currentCategory;
+        const matchesSearch =
+          item.title.toLowerCase().includes(query) ||
+          item.filename.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.tag.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      const cardsHtml = filtered.map(item => `
+        <article class="group flex flex-col justify-between p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentCyan/40 hover:bg-surfaceHover/60 transition-all duration-200">
+          <div>
+            <!-- Top Badges -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-bg border border-borderSubtle text-accentCyan">
+                ${item.category}
+              </span>
+              <span class="text-xs font-mono text-zinc-500">${item.version}</span>
+            </div>
+
+            <!-- Title & File -->
+            <h3 class="text-lg font-semibold text-white group-hover:text-accentCyan transition-colors">
+              ${item.title}
+            </h3>
+            <p class="mt-1 text-xs font-mono text-zinc-500">${item.filename}</p>
+
+            <!-- Tech Tag -->
+            <div class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-mono text-accentEmerald">
+              <span class="w-1.5 h-1.5 rounded-full bg-accentEmerald/80"></span>
+              ${item.tag}
+            </div>
+
+            <!-- Description -->
+            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-6 pt-4 border-t border-borderSubtle/80 flex items-center gap-2.5">
+            <button 
+              onclick="handleDownload('${item.id}')"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-white text-bg font-medium text-sm hover:bg-accentCyan transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download
+            </button>
+            <button 
+              onclick="openDetails('${item.id}')"
+              class="py-2.5 px-4 rounded-xl bg-bg border border-borderSubtle text-zinc-300 font-medium text-sm hover:border-zinc-500 hover:text-white transition-colors">
+              Details
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Coming Soon placeholder card
+      const comingSoonCard = `
+        <article class="flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-dashed border-borderSubtle bg-surface/30 min-h-[260px]">
+          <div class="w-10 h-10 rounded-xl bg-surface border border-borderSubtle flex items-center justify-center text-zinc-500 mb-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <h3 class="text-sm font-semibold text-zinc-300">More Tools Coming Soon</h3>
+          <p class="mt-1.5 text-xs text-zinc-500 max-w-[220px] leading-relaxed">
+            New networking diagnostics and automation scripts are currently in development.
+          </p>
+        </article>
+      `;
+
+      grid.innerHTML = (cardsHtml || `
+        <div class="col-span-full py-12 text-center border border-dashed border-borderSubtle rounded-2xl">
+          <p class="text-sm text-zinc-400">No software matches "${query}".</p>
+        </div>
+      `) + (filtered.length > 0 ? comingSoonCard : '');
+    }
+
+    // Handle Download click
+    function handleDownload(id) {
+      const item = softwareList.find(s => s.id === id);
+      if (!item) return;
+
+      if (item.downloadUrl && item.downloadUrl !== '#') {
+        window.open(item.downloadUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(
+          `Placeholder link for ${item.filename}`,
+          'To enable real downloads, upload your file to GitHub Releases and paste its direct link into softwareList[].downloadUrl in index.html.'
+        );
+      }
+    }
+
+    // Open Software Details modal
+    function openDetails(id) {
+      const item = softwareList.find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalVersion').textContent = item.version;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalFile').textContent = item.filename;
+      document.getElementById('modalDescription').textContent = item.description;
+      document.getElementById('modalSize').textContent = item.size;
+      document.getElementById('modalOS').textContent = item.os;
+      document.getElementById('modalType').textContent = item.type;
+      document.getElementById('modalHowTo').textContent = item.howTo;
+
+      const dlBtn = document.getElementById('modalDownloadBtn');
+      dlBtn.onclick = () => handleDownload(item.id);
+
+      const modal = document.getElementById('detailsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Open Hosting Guide modal
+    function openHostModal() {
+      const modal = document.getElementById('hostModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Close modal helper
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal when clicking backdrop
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    // Show toast notification
+    function showToast(title, message) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('detailsModal');
+        closeModal('hostModal');
+      }
+    });
+
+    // Initial render
+    renderSoftware();
+  </script>
+</body>
+</html>
