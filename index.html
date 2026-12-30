@@ -3,100 +3,157 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ashitek — Minimalist Software & Utilities</title>
-  <meta name="description" content="Clean, fast software tools and utilities by Ashitek." />
-  <meta property="og:title" content="Ashitek" />
-  <meta property="og:description" content="Minimalist software distribution and diagnostic utilities." />
+  <title>ASHITEK — Ashen Chamathka</title>
+  <meta name="description" content="Minimalist software tools and releases by Ashen Chamathka." />
+  <meta property="og:title" content="ASHITEK" />
+  <meta property="og:description" content="Software builds and utilities by Ashen Chamathka." />
   <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #0b0d10;
-      --panel: #12161c;
-      --text: #eef2f6;
-      --muted: #9aa6b2;
-      --line: rgba(255, 255, 255, 0.1);
+      --bg: #070a0f;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.32);
+      --text: #f3f6fa;
+      --muted: #a8b4c2;
       --accent: #2dd4bf;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(900px 500px at 50% -10%, rgba(45, 212, 191, 0.14), transparent 60%), var(--bg);
       color: var(--text);
       line-height: 1.6;
+      background:
+        radial-gradient(620px 420px at 18% 12%, rgba(45, 212, 191, 0.22), transparent 65%),
+        radial-gradient(560px 380px at 85% 18%, rgba(56, 189, 248, 0.18), transparent 65%),
+        radial-gradient(700px 500px at 50% 100%, rgba(16, 185, 129, 0.12), transparent 70%),
+        var(--bg);
+      overflow-x: hidden;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 20px; border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.4px; }
-    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
-    nav a:hover { color: var(--text); }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 64px; }
 
-    .hero { padding: 64px 0 36px; }
+    .glass {
+      background: linear-gradient(145deg, var(--glass-strong), var(--glass));
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        0 18px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding: 16px 22px;
+      border-radius: 20px;
+    }
+    .brand-group { display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: 0.08em; line-height: 1.05;
+    }
+    .dot {
+      width: 11px; height: 11px; border-radius: 999px;
+      background: var(--accent); box-shadow: 0 0 16px var(--accent);
+    }
+    .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; padding-left: 21px; }
+
+    nav { display: flex; align-items: center; gap: 16px; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      padding: 6px 12px; border-radius: 10px; transition: 0.2s ease;
+    }
+    nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
+    .hero {
+      margin-top: 26px;
+      padding: 46px 32px;
+      border-radius: 26px;
+    }
     .badge {
       display: inline-block; font-size: 12px; color: var(--accent);
-      border: 1px solid rgba(45, 212, 191, 0.35); background: rgba(45, 212, 191, 0.08);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 16px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.12);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
     }
-    h1 { margin: 0 0 14px; font-size: clamp(32px, 6vw, 52px); line-height: 1.12; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); max-width: 620px; font-size: 17px; margin: 0 0 26px; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5.2vw, 46px);
+      line-height: 1.14; letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); max-width: 600px; font-size: 17px; margin: 0 0 26px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 18px; border-radius: 10px; text-decoration: none;
-      font-weight: 600; font-size: 14px; border: 1px solid var(--line);
+      padding: 12px 20px; border-radius: 14px; text-decoration: none;
+      font-weight: 600; font-size: 14px; transition: transform 0.18s ease, background 0.18s ease;
     }
-    .btn-primary { background: var(--accent); color: #05201c; border-color: transparent; }
-    .btn-ghost { background: var(--panel); color: var(--text); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.95), rgba(20, 184, 166, 0.8));
+      color: #04201c;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 26px rgba(45, 212, 191, 0.25);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 28px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    .file-section { margin-top: 24px; }
+    .file-box {
+      border-radius: 22px;
+      padding: 24px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
     }
-    .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .file-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+    .file-frame {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(45, 212, 191, 0.5);
+      background: rgba(7, 10, 15, 0.55);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px; font-weight: 700; color: var(--text);
+    }
+    .file-meta { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .file-dl {
+      padding: 11px 18px; border-radius: 13px; text-decoration: none;
+      font-weight: 600; font-size: 14px; color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+    }
+    .file-dl:hover { background: rgba(255, 255, 255, 0.16); }
 
-    .release {
-      margin-top: 28px; background: var(--panel); border: 1px solid var(--line);
-      border-radius: 14px; padding: 20px;
-    }
-    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
-    .hash-box {
-      margin-top: 12px; padding: 10px 12px; border-radius: 8px;
-      background: var(--bg); border: 1px solid var(--line); color: var(--muted);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; overflow-x: auto;
-    }
-    button.copy {
-      background: transparent; color: var(--accent); border: 1px solid rgba(45, 212, 191, 0.4);
-      border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; flex-shrink: 0;
-    }
     footer {
-      margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      margin-top: 34px; padding: 16px 20px; border-radius: 18px;
+      color: var(--muted); font-size: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand"><span class="dot"></span><span>ASHITEK</span></div>
+    <header class="glass">
+      <div class="brand-group">
+        <div class="brand-title"><span class="dot"></span><span>ASHITEK</span></div>
+        <div class="brand-sub">Ashen Chamathka</div>
+      </div>
       <nav>
-        <a href="#features">Features</a>
+        <a href="#file">File</a>
         <a href="#download">Download</a>
         <a href="https://github.com/ashitek4u-bit/ashitek" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
 
-    <section class="hero">
+    <section class="hero glass">
       <div class="badge">v1.0.0 • Windows x64</div>
       <h1>Lightweight tools built for real troubleshooting.</h1>
-      <p class="lead">
-        Minimalist utilities, system checks, and clean builds—hosted directly via GitHub Releases with verifiable checksums.
-      </p>
+      <p class="lead">Minimalist utilities and clean builds by Ashen Chamathka.</p>
       <div class="actions">
         <a class="btn btn-primary" id="download" href="https://github.com/ashitek4u-bit/ashitek/releases/download/v1.0.0/AshiHUD.normal.rar" target="_blank" rel="noopener">
           Download Latest
@@ -107,46 +164,27 @@
       </div>
     </section>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>Zero Bloat</h3>
-        <p>Focused utilities without heavy background services, ads, or unnecessary telemetry.</p>
-      </div>
-      <div class="card">
-        <h3>Verified Builds</h3>
-        <p>Published through GitHub Releases so every download stays tied to a version tag.</p>
-      </div>
-      <div class="card">
-        <h3>Hardware-Friendly</h3>
-        <p>Designed to stay responsive on both modern rigs and older desktop setups.</p>
-      </div>
-    </section>
-
-    <section class="release">
-      <div class="row">
+    <section id="file" class="file-section">
+      <div class="file-box glass">
         <div>
-          <div class="mono"><strong>AshiHUD.normal.rar</strong> (22.03 MB) — v1.0.0</div>
-          <div style="color: var(--muted); font-size: 13px;">Note: Windows SmartScreen may warn on unsigned builds until verified.</div>
+          <div class="file-label">Uploaded Release File</div>
+          <div class="file-frame">AshiHUD.normal.rar</div>
+          <div class="file-meta">22.03 MB • Release v1.0.0</div>
         </div>
-      </div>
-      <div class="hash-box">
-        <span id="sha" class="mono">SHA-256: 41e68f6099a8988415d245ccde6447e83706d509178c7cb273d2811f7ffe48d0</span>
-        <button class="copy" type="button" onclick="copyHash()">Copy</button>
+        <a class="file-dl" href="https://github.com/ashitek4u-bit/ashitek/releases/download/v1.0.0/AshiHUD.normal.rar" target="_blank" rel="noopener">
+          Get File
+        </a>
       </div>
     </section>
 
-    <footer>
-      <span>© <span id="yr"></span> Ashitek</span>
-      <span>Hosted on GitHub Pages</span>
+    <footer class="glass">
+      <span>© <span id="yr"></span> ASHITEK — Ashen Chamathka</span>
+      <span>GitHub Pages</span>
     </footer>
   </div>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
-    function copyHash() {
-      const text = document.getElementById("sha").textContent.replace(/^SHA-256:\s*/, "");
-      navigator.clipboard?.writeText(text);
-    }
   </script>
 </body>
 </html>
