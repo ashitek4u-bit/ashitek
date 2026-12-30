@@ -4,10 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ASHITEK — Ashen Chamathka</title>
-  <meta name="description" content="Minimalist software tools and releases by Ashen Chamathka." />
+  <meta name="description" content="ASHITEK software builds and releases by Ashen Chamathka, including AshiHUD.normal.rar." />
+  <link rel="canonical" href="https://ashitek4u-bit.github.io/ashitek/" />
   <meta property="og:title" content="ASHITEK" />
   <meta property="og:description" content="Software builds and utilities by Ashen Chamathka." />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0%25" stop-color="%232dd4bf"/%3E%3Cstop offset="100%25" stop-color="%230f172a"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="64" height="64" rx="16" fill="%23090d14"/%3E%3Crect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(%23g)" stroke-width="2.2"/%3E%3Cpath d="M32 13L48 50H40.6L37.4 42H26.6L23.4 50H16L32 13ZM29.3 35.6H34.7L32 28.6L29.3 35.6Z" fill="%23f3f6fa"/%3E%3Ccircle cx="49" cy="15" r="4" fill="%232dd4bf"/%3E%3C/svg%3E' />
+  <link rel="apple-touch-icon" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="16" fill="%23090d14"/%3E%3Cpath d="M32 13L48 50H40.6L37.4 42H26.6L23.4 50H16L32 13ZM29.3 35.6H34.7L32 28.6L29.3 35.6Z" fill="%232dd4bf"/%3E%3C/svg%3E' />
   <style>
     :root {
       --bg: #070a0f;
@@ -52,14 +55,25 @@
     }
     .brand-group { display: flex; flex-direction: column; gap: 2px; }
     .brand-title {
-      display: inline-flex; align-items: center; gap: 10px;
+      display: inline-flex; align-items: center; gap: 12px;
       font-size: clamp(24px, 4vw, 34px); font-weight: 800; letter-spacing: 0.08em; line-height: 1.05;
     }
-    .dot {
-      width: 11px; height: 11px; border-radius: 999px;
-      background: var(--accent); box-shadow: 0 0 16px var(--accent);
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 11px;
+      display: inline-grid; place-items: center;
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.24), rgba(9, 13, 20, 0.9));
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 18px rgba(45, 212, 191, 0.2);
+      color: var(--text); font-weight: 800; font-size: 18px; letter-spacing: -0.04em;
+      position: relative;
     }
-    .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; padding-left: 21px; }
+    .brand-icon::after {
+      content: "";
+      position: absolute; top: 5px; right: 5px;
+      width: 6px; height: 6px; border-radius: 999px;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent);
+    }
+    .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; padding-left: 48px; }
 
     nav { display: flex; align-items: center; gap: 16px; }
     nav a {
@@ -140,7 +154,7 @@
   <div class="wrap">
     <header class="glass">
       <div class="brand-group">
-        <div class="brand-title"><span class="dot"></span><span>ASHITEK</span></div>
+        <div class="brand-title"><span class="brand-icon" aria-hidden="true">A</span><span>ASHITEK</span></div>
         <div class="brand-sub">Ashen Chamathka</div>
       </div>
       <nav>
