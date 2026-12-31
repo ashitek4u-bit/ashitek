@@ -9,8 +9,8 @@
   {
     "name": "AshiHUD.Liquid.rar",
     "size": "22.03 MB",
-    "version": "1.1.0",
-    "desc": "Liquid glass build of AshiHUD for Windows. SHA-256: 80c9c88eef643ca814376fdefcc9411a1865b712ac8477ebcc40eb4341e918ea",
-    "url": "https://github.com/ashitek4u-bit/ashitek/releases/download/1.1.0/AshiHUD.Liquid.rar"
+    "version": "v1.1.0",
+    "desc": "Lightweight real-time Liquid glass system HUD overlay for Windows.",
+    "url": "https://github.com/ashitek4u-bit/ashitek/releases/download/v1.1.0/AshiHUD.Liquid.rar"
   }
 ]
